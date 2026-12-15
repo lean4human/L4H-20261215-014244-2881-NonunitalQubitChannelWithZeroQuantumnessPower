@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8",
-      "source": {
-        "revision": "02d69e153353947fc8ba4291fc63dca12b011133",
-        "path": "README.md",
-        "sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505",
-        "authors": [
-          "Hongting Song",
-          "Nan Li"
-        ],
-        "locator": "Section 5, page 10, first numbered question in the final paragraph of the conclusion.",
-        "prior_credit": "Song and Li posed the question in their conclusion. They defined quantumness power as the maximum increase in ensemble quantumness and gave the Kraus operators for amplitude damping in Example 1."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a qubit channel $\\Lambda$ with $\\Lambda(I_2)\\ne I_2$ and quantumness power $C(\\Lambda)=0$? Equivalently, does there exist such a non-unital channel with $Q(\\Lambda(\\mathcal E))\\le Q(\\mathcal E)$ for every finite input ensemble? A one-state ensemble always attains zero gain.\n\nSong and Li ask this as the first question in their concluding paragraph on further work.\n\n> Can we find any non-unital qubit channel without quantumness power?",
@@ -36,7 +23,44 @@
           "title": "是否存在量子性功率为零的非幺单量子比特通道？",
           "value": "本题检验单量子比特通道若要对每个有限输入系综都不增加以交换子定义的量子性，是否必须保持单位矩阵。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m = 0 的空和为零，无法归一化。m = 1 时权重为一且输入与输出量子性均为零。零权重可以删除。n = 0 的空矩阵扩张自动半正定。例 1 的 λ = 1 属于原文参数范围，给出非幺见证。λ = 0 给出幺通道，落在非幺条件之外。",
+        "correspondence": {
+          "conclusion": "存在这样一个通道，使全部有限输入系综的量子性增量都至多为零。任意单态系综给出恰为零的增量，从而零是最大增量。",
+          "correspondence": "Target 第 5 至 20 行给出状态空间、量度和通道条件，第 21 至 23 行在通道存在量词内量化全部有限系综。空系综由归一化等式排除，零维辅助条件平凡成立。对反厄米交换子平方取迹得到实数，因此 Target 的实部运算保留原量度。",
+          "definitions": "第 2 节第 2 页式（1）使用加权交换子平方迹的负和定义系综量子性。第 3 节第 3 页给出复线性完全正保迹通道、保留权重的输出系综和在所有输入系综上取最大增量的 C。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+          "hypotheses": "见证是从二阶复矩阵到二阶复矩阵的同一个复线性通道，满足任意有限辅助维数的完全正性、对整个矩阵代数保迹，并把单位矩阵映到不同矩阵。对给定通道，任意有限非空系综的权重非负且和为一，态为迹一的半正定矩阵。",
+          "reviewer": "site-review-Xvsp5xAA_mnM54Dp4wXAzOW_Cxjml_3GrfISOH1-dAM",
+          "scope": "审查修订 1 的第 5 节问题（1）及其在任意有限系综上的形式化。两态数值计算、只对初始可交换系综优化的 C′、去量子性功率 D 与 D′、第 5 节问题（2）及随时间演化的条件各有各的范围。第 3 节例 1 的全阻尼端点给出见证，逐系综结论由 Kraus 公式直接推导。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+          "source_statement": "Hongting Song 和 Nan Li 在 Entropy 24(8) 第 1146 号文章的第 5 节第 10 页结论末段第一个编号问题中问 “Can we find any non-unital qubit channel without quantumness power?” 期刊版发表于 2022 年 8 月 18 日。https://doi.org/10.3390/e24081146 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10"
+        },
+        "dependencies": "Target 导入 Mathlib，使用有限指标矩阵、复线性映射、正半定性和实数有限和。数学见证使用 Kraus 扩张、迹的循环性、PSD 对合同变换及有限和的封闭性，以及反厄米交换子的 Hilbert–Schmidt 范数恒等式。",
+        "domains": "输入输出均为 M₂(ℂ)。辅助维数和系综大小无上界。通道取复线性映射，态可纯可混，权重和量子性在实数上解释。",
+        "evidence": {
+          "audit_sha256": "eb8be325212a1a3997d736044a6128f2127bbd887e0fa8efac40c1b687a36040",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b71f4368073f2b4400fbe0541f985535b813c62b84063df61fab03fed4a80b1f"
+        },
+        "nonvacuity": "取 P = diag(1,0) 和 Λ(X) = tr(X)P。这个通道完全正、保迹且 Λ(I₂) = 2P ≠ I₂，有效输入包括权重为一的单态系综及任意非空有限混态系综。权重各半的 P 与 |+⟩⟨+| 系综的输入量子性为 1/4，输出量子性为零。",
+        "preparer": "site-publication-02d69e153353947fc8ba4291fc63dca12b011133",
+        "reviewer": "site-review-Xvsp5xAA_mnM54Dp4wXAzOW_Cxjml_3GrfISOH1-dAM",
+        "source_sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505",
+        "target_digest": "4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8"
+      },
+      "source": {
+        "authors": [
+          "Hongting Song",
+          "Nan Li"
+        ],
+        "locator": "Section 5, page 10, first numbered question in the final paragraph of the conclusion.",
+        "path": "README.md",
+        "prior_credit": "Song and Li posed the question in their conclusion. They defined quantumness power as the maximum increase in ensemble quantumness and gave the Kraus operators for amplitude damping in Example 1.",
+        "revision": "02d69e153353947fc8ba4291fc63dca12b011133",
+        "sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505"
+      },
+      "state": "ready",
+      "target_digest": "4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8"
     }
   }
 }
