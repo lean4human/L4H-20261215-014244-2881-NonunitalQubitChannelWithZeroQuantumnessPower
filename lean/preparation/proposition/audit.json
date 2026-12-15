@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "维数固定为二。映射也定义在零矩阵和任意非厄米矩阵上。",
+      "clause": "qubit-channel-existence",
+      "conclusion": "令 P = diag(1,0)，令 Λ(X) = tr(X)P。迹的复线性使 Λ 成为该类型的映射。以下各条用这个通道兑现存在量词的所有条件。",
+      "definitions": "Target 第 5 行的 QubitMatrix 是以 Fin 2 为行列指标的复矩阵代数。第 17 行的 →ₗ[ℂ] 给出对整个代数的复线性。",
+      "dependencies": "使用复矩阵的迹和矩阵的复数标量乘法。",
+      "hypotheses": "输入输出均为单量子比特。线性性适用于任意复系数和矩阵。",
+      "nonvacuity": "Λ(P) = P，而 Λ(I₂) = 2P，体现定义域不限于密度矩阵。",
+      "quantifiers": "最外层是一个存在量词。选出的同一个 channel 此后满足完全正性、保迹、非幺性，以及对全部输入系综的结论。",
+      "scope_and_credit": "逐字证据为 README 第 5 行和 Target 第 17 行。第 3 节定义通道，第 5 节第一个问题询问存在性，见证取自两位作者第 3 节例 1。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 时行列指标为空，唯一矩阵的二次型为零。n = 1 时扩张就是 Λ 本身，因此完全正性也保证输出态半正定。",
+      "clause": "complete-positivity",
+      "conclusion": "令 K₀ = |0⟩⟨0|，K₁ = |0⟩⟨1|。直接计算得 Λ(X) = Σₖ Kₖ X Kₖ† = tr(X)P。在任意辅助维数上，扩张等于 Σₖ (Kₖ ⊗ Iₙ) X (Kₖ ⊗ Iₙ)†。每个合同变换把 X 的二次型在变换后的向量上求值，故每项半正定，其和也半正定。",
+      "definitions": "令 X[a,b] 是 X 的辅助块，其 (u,v) 项为 X((a,u),(b,v))。有 X = Σₐᵦ Eₐᵦ ⊗ X[a,b]，因此扩张的 (i,j) 项等于 Σₐᵦ Λ(Eₐᵦ)(i.1,j.1) X((a,i.2),(b,j.2))，正是 Target 的条目式。",
+      "dependencies": "使用矩阵单位展开、张量乘积、Kraus 表达式及半正定矩阵对合同变换和加法的封闭性。",
+      "hypotheses": "X 的指标是系统与辅助指标的有序对，且 X 半正定。Eₐᵦ 是在 (a,b) 位置为一的矩阵单位。",
+      "nonvacuity": "每个正辅助维数可取 X = I₂ ⊗ Iₙ，见证把它送到 2P ⊗ Iₙ，仍为半正定。",
+      "quantifiers": "在给定 channel 后，对任意自然数 n 及该维数上的每个半正定 X 检验扩张输出。",
+      "scope_and_credit": "逐字证据为 README 第 22 行及 Target 第 13 至 16 行。完全正性见原文第 3 节的通道定义，Kraus 矩阵见例 1。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "迹零输入的输出为零矩阵。迹一输入的输出仍为迹一。",
+      "clause": "trace-preservation",
+      "conclusion": "tr(Λ(X)) = tr(X)tr(P) = tr(X)。另由例 1 的 K₀†K₀ + K₁†K₁ = I₂ 与迹的循环性得到同一恒等式。",
+      "definitions": "Matrix.trace 是全体对角元之和。",
+      "dependencies": "使用迹对复标量的线性性，或 Kraus 归一化与迹的循环性。",
+      "hypotheses": "Λ(X) = tr(X)P 且 tr(P) = 1。",
+      "nonvacuity": "Λ(I₂) 的迹为 2。对复矩阵 iI₂，输入和输出的迹均为 2i。",
+      "quantifiers": "对每个输入矩阵 X 断言保迹，包括任意复矩阵。",
+      "scope_and_credit": "逐字证据为 README 第 22 行、Target 第 19 行。保迹是 Song 和 Li 在第 3 节采用的通道条件。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例 1 的 λ = 0 给恒等通道，单位矩阵处保持等号。λ = 1 是原文第 5 页纳入的完全阻尼端点。",
+      "clause": "non-unitality",
+      "conclusion": "Λ(I₂) = 2P = diag(2,0)。第二个对角元为零，而 I₂ 的第二个对角元为一，因此二者不等。",
+      "definitions": "矩阵类型中的 1 是 I₂，归一化的最大混态为 I₂/2。非幺条件等价于改变此最大混态。",
+      "dependencies": "单位矩阵的迹为二，矩阵相等蕴含对应条目相等。",
+      "hypotheses": "例 1 取阻尼参数 λ = 1，P 为选择的纯态投影。",
+      "nonvacuity": "完全阻尼把最大混态送到 P，且保留迹一。",
+      "quantifiers": "同一个见证通道必须满足单位矩阵处的不等式。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 20 行。非幺性来自第 5 节第一个问题，见证取自第 3 节例 1。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 1 强制唯一权重等于一。允许重复态。将相同态标签合并时，对另一态的权重乘积按加法分配，自身交换子为零，因此量度不变。",
+      "clause": "ensemble-size-and-weights",
+      "conclusion": "所有有效的有限非空输入系综均在量词中。m = 0 时空和等于零，故不可能满足归一化。零权重对应的每个求和项系数为零，删去这些标签保持总权重和量子性。",
+      "definitions": "Fin m 可重编号为 1 到 m。有限概率分布恰由非负的 m 个权重及总和为一表示。",
+      "dependencies": "有限求和、空和等于零和概率归一化。",
+      "hypotheses": "weights(i) ≥ 0 且 Σᵢ weights(i) = 1，同时每个 states(i) 是密度矩阵。",
+      "nonvacuity": "每个正 m 可取均匀权重 1/m，并可为各个标签选择任意密度矩阵。",
+      "quantifiers": "对每个 m 及从 Fin m 到实数的每个 weights、从 Fin m 到矩阵的每个 states 量化。满足权重和态条件时，结论必须成立。",
+      "scope_and_credit": "逐字证据为 README 第 17 行、Target 第 21 至 22 行。原文第 1 页定义带概率的态族，第 4 页展开任意有限数目的组分。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "秩一投影和满秩的最大混态都满足条件。零矩阵的迹为零，无法成为密度矩阵。",
+      "clause": "density-states",
+      "conclusion": "完全正性在 n = 1 保持半正定性，保迹保持迹一，故每个输入密度矩阵的输出也是密度矩阵。在全阻尼见证下输出恒为 P。",
+      "definitions": "复二阶密度矩阵是半正定且迹为一的矩阵，涵盖纯态和混态。",
+      "dependencies": "矩阵半正定性、迹和给定通道的 n = 1 扩张。",
+      "hypotheses": "半正定性给出厄米性，归一化由 Matrix.trace X = 1 表示。",
+      "nonvacuity": "P = diag(1,0) 和 I₂/2 都给出有效输入。",
+      "quantifiers": "对系综的每个标签 i，Target 第 22 行要求 isDensity (states i)。",
+      "scope_and_credit": "逐字证据为 README 第 17 行、Target 第 7 行。原文第 2 节用密度算子及 Bloch 表示讨论量度。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角项和可交换态对的项为零。每个无序异标签对的两项相等，双求和保留原公式的计数。",
+      "clause": "ensemble-quantumness",
+      "conclusion": "Kᵢⱼ† = −Kᵢⱼ，因此 −tr(Kᵢⱼ²) = tr(Kᵢⱼ†Kᵢⱼ) = Σₐᵦ |(Kᵢⱼ)ₐᵦ|²。这是非负实数，取实部不改变值。于是逐项与式（1）相同，且 Q(E) ≥ 0。",
+      "definitions": "令 Kᵢⱼ = ρᵢρⱼ − ρⱼρᵢ。Lean 的幂是矩阵平方，.re 作用于复迹，负号作用于整个加权双重和。",
+      "dependencies": "使用共轭转置的乘积规则、实部运算和 Hilbert–Schmidt 范数平方的条目展开。",
+      "hypotheses": "密度矩阵厄米，权重为非负实数。",
+      "nonvacuity": "对等权的 P 与 |+⟩⟨+|，交换子为矩阵 ((0, 1/2), (−1/2, 0))，两项各给出 1/8，因此 Q = 1/4。",
+      "quantifiers": "对每个 i 和 j 取项，包括两种配对顺序及 i = j 的对角项。",
+      "scope_and_credit": "逐字证据为 README 第 19 行、Target 第 9 至 11 行。原文第 2 节式（1）采用的量度引自 Luo、Li 和 Fu 的参考文献 [24]。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输出态可以相同，归一化仍由原权重保证。零权重和单态输入也满足该计算。",
+      "clause": "output-ensemble",
+      "conclusion": "对 Λ(X) = tr(X)P，任意输入态的输出都是 P。因 [P,P] = 0，输出量度的每项为零，故 Q(Λ(E)) = 0。",
+      "definitions": "fun i => channel (states i) 逐点替换态，其余参数由 quantumness m weights 保留。",
+      "dependencies": "使用通道的点态作用、迹一条件和相同矩阵的交换子为零。",
+      "hypotheses": "输入各态迹为一，所选通道完全正且保迹。",
+      "nonvacuity": "对输入 P 与 I₂/2 及权重 1/3、2/3，输出态均为 P，两个标签仍带各自的权重。",
+      "quantifiers": "对任意有效输入系综逐标签应用同一个 Λ，保留 m 和整个权重函数。",
+      "scope_and_credit": "逐字证据为 README 第 22 行、Target 第 23 行。系综作用见原文第 3 节开头，常输出态由例 1 的端点推出。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单态系综总取等号。任意可交换输入系综在完全阻尼下也取等号。对非可交换且相关权重为正的输入，量子性严格下降。",
+      "clause": "zero-power",
+      "conclusion": "任意有限有效输入满足 Q(Λ(E)) = 0 ≤ Q(E)，因此全部增量至多为零。取 m = 1、权重一、态 P，则输入与输出各自的唯一交换子都为零，增量恰为零，故 C(Λ) = 0。反过来，若 C(Λ) = 0，则每个增量都不超过作为最大值的零，从而得到 Target 的逐系综不等式。",
+      "definitions": "C(Λ) 是 Q(Λ(E)) − Q(E) 的最大值。逐系综不增给出零上界，单态输入给出达到该上界的系综。这同时证明了零最大值实际存在。",
+      "dependencies": "使用反厄米交换子平方迹恒等式、完全阻尼的常输出、单态自交换子为零及实数最大值定义。",
+      "hypotheses": "取完全阻尼通道作为外层见证。输入的权重非负且各态半正定、迹一。",
+      "nonvacuity": "单态输入实现最大增量零。等权的 P 与 |+⟩⟨+| 输入给出增量 −1/4。",
+      "quantifiers": "存在一个通道，使对于每个有限 m 及每个满足权重和密度条件的输入，输出与输入量子性满足实数非严格不等式。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 21 至 23 行。README 第 24 行及论文第 3 节给出 C 的定义，第 5 节给出待答原问。全系综推导由例 1 的 Kraus 矩阵直接得出。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b71f4368073f2b4400fbe0541f985535b813c62b84063df61fab03fed4a80b1f",
+  "repository": "lean4human/L4H-20261215-014244-2881-NonunitalQubitChannelWithZeroQuantumnessPower",
+  "reviewer_operation": "site-review-Xvsp5xAA_mnM54Dp4wXAzOW_Cxjml_3GrfISOH1-dAM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结题号 L4H-20261215-014244-2881-NonunitalQubitChannelWithZeroQuantumnessPower 的登记 ID 为 6b209b142b3d673d08892881。registered-context.json 的 HTTP 200 正文与原出版回执的正文具有相同的 content，仓库字段只更新了 publicationUrl。登记中的 publishedRevision 与 review-context.json 的 revision 均为 1。HTTP 200 的 review-envelope.json 正文逐字段等于 review-context.json，记录 awaiting_review、源提交 02d69e153353947fc8ba4291fc63dca12b011133 和目标摘要 4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8。README 第 1、5 至 9、13、17 至 25 行的标题、陈述、出处及假设与登记、登记英文译件和实施请求逐字相合。冻结 Target.lean、实施目录 Target.lean 及登记与实施请求的 leanStatement 解码字节完全一致，包含结尾换行。重算 SHA-256 等于冻结目标摘要。/private/tmp/lean4human-trureturing-import.kWL1868m/upstream-dev-151c0ee11f9/reconcile-1641/reconcile-1830-recovery/readback-1905/three-sshx-review-vmrxw_zz/song-li-and-spezia-publication-candidates-efITTMAx/song-li-nonunital-channel-no-quantumness-power/publication-request.json /private/tmp/lean4human-trureturing-import.kWL1868m/upstream-dev-151c0ee11f9/reconcile-1641/reconcile-1830-recovery/readback-1905/three-sshx-review-vmrxw_zz/song-li-spezia-publication-EamOu5/song-li-nonunital-channel-no-quantumness-power/envelope.json\n\n固定期刊 PDF 的 SHA-256 为 4c696711c54807545c83eea1490e237ffb94685e05e1be216b00f658ad79ca0b，与 identity.json 相符。首页列名 Hongting Song 和 Nan Li，第 10 页注明作者贡献相同。第 5 节第 10 页结论末段第一个编号问题逐字对应 README 第 9 行及固定原问坐标。第 2 节第 2 页式（1）及第 3 节第 3 页开头给出量度、通道作用与通常功率 C 的定义。加权态族及有限大小见第 1 页引言、第 2 页式（1）和第 4 页对有限组分的展开。第 3 节两态计算用于估计，结论原问沿用对所有输入系综定义的 C。任何二态配对的增量都可按交换子迹的形式逐项计算，本审计直接证明所有配对的输出贡献为零，涵盖全部有限大小。/private/tmp/lean4human-trureturing-import.kWL1868m/fixed-corpus-review-journal-alternates-3itAX4FO/song-li-2022-dequantumness-power-strict-gap/identity.json /private/tmp/lean4human-trureturing-import.kWL1868m/upstream-dev-151c0ee11f9/reconcile-1641/reconcile-1830-recovery/readback-1905/three-sshx-review-vmrxw_zz/song-li-and-spezia-independent-scopes-cLmpOKV1/song-li-nonunital-channel-no-quantumness-power/original-question.json https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10\n\n实施请求的登记作者和首条引用的提问者均为 Hongting Song 和 Nan Li，和冻结登记及论文一致。两人提出原问、定义 C，并在第 4 页例 1 给出振幅阻尼的 Kraus 矩阵，第 5 页在图 1 的两态讨论中纳入 λ = 1。论文式（1）将交换子量度引自参考文献 [24] Luo、Li 和 Fu。第 5 节将保持可交换性的通道的单调性背景归于参考文献 [49] Li、Luo 和 Song。本审计用例 1 的端点直接给出数学见证，任意有限系综的证明见下列逐条审计。实施件中的 Lean 交付为命题文件，固定的相邻站点证明覆盖第 3 节的两态去量子性功率差距。本题验证层级为源码静态对照与纸面数学论证。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=11 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=12 /private/tmp/lean4human-trureturing-import.kWL1868m/fixed-corpus-review-journal-alternates-3itAX4FO/song-li-2022-dequantumness-power-strict-gap/L4H-20261211-002929-4B3A-SongLiTwoStateDequantumnessPowerStrictGap.site.json\n\n实际接受格式用 Altizio Remark 3 第 2 项的 request.json、response.json、after.json、disclosure.json 验证。响应为 HTTP 200，响应 revision 为 2，后续状态为 submitted，披露记载修订 1 的审核请求在 POST /api/v1/admin/problems/{id}/review 获 accepted。对请求移除 agentDisclosure 后按键排序紧凑序列化 UTF-8，SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。对响应 body 同样序列化，SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。二者均与披露吻合。本件采用同样的字段及类型，包括双语纯文本 reading、逐字证据对、逐条数学审计和 supported、matches 枚举值。/private/tmp/lean4human-trureturing-import.kWL1868m/upstream-dev-151c0ee11f9/reconcile-1641/reconcile-1830-recovery/readback-1905/three-sshx-review-vmrxw_zz/frozen-receipts-0384/remark3Item2/remark3Item2/request.json",
+  "source_digest": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505",
+  "target_id": "proposition"
+}

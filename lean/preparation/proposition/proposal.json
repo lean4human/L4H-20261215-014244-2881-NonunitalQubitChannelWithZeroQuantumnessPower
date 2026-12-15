@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a qubit channel $\\Lambda$",
+      "id": "qubit-channel-existence",
+      "lean_fragment": "∃ channel : QubitMatrix →ₗ[ℂ] QubitMatrix,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is completely positive, so $\\Lambda\\otimes\\mathrm{id}_{M_n(\\mathbb C)}$ preserves positive semidefiniteness for every positive integer $n$.",
+      "id": "complete-positivity",
+      "lean_fragment": "∀ (n : ℕ) (X : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ), X.PosSemidef →\n      Matrix.PosSemidef (fun i j : Fin 2 × Fin n =>\n        ∑ a : Fin 2, ∑ b : Fin 2,\n          channel (Matrix.single a b (1 : ℂ)) i.1 j.1 * X (a, i.2) (b, j.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "trace-preserving on all input matrices.",
+      "id": "trace-preservation",
+      "lean_fragment": "(∀ X : QubitMatrix, Matrix.trace (channel X) = Matrix.trace X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\Lambda(I_2)\\ne I_2$",
+      "id": "non-unitality",
+      "lean_fragment": "channel (1 : QubitMatrix) ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite qubit ensemble is $\\mathcal E=((p_i,\\rho_i))_{i=1}^m$, where $m\\ge 1$, $p_i\\ge 0$, $\\sum_i p_i=1$",
+      "id": "ensemble-size-and-weights",
+      "lean_fragment": "∀ (m : ℕ) (weights : Fin m → ℝ) (states : Fin m → QubitMatrix),\n      ((∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each $\\rho_i$ is a positive semidefinite matrix in $M_2(\\mathbb C)$ with trace one.",
+      "id": "density-states",
+      "lean_fragment": "Matrix.PosSemidef X ∧ Matrix.trace X = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q(\\mathcal E)=-\\sum_{i,j=1}^m p_i p_j\\,\\operatorname{tr}\\bigl([\\rho_i,\\rho_j]^2\\bigr).",
+      "id": "ensemble-quantumness",
+      "lean_fragment": "-(∑ i : Fin m, ∑ j : Fin m,\n      (weights i * weights j) *\n        (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The output ensemble $\\Lambda(\\mathcal E)=((p_i,\\Lambda(\\rho_i)))_{i=1}^m$ retains the input weights.",
+      "id": "output-ensemble",
+      "lean_fragment": "quantumness m weights (fun i => channel (states i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Q(\\Lambda(\\mathcal E))\\le Q(\\mathcal E)$ for every finite input ensemble? A one-state ensemble always attains zero gain.",
+      "id": "zero-power",
+      "lean_fragment": "∀ (m : ℕ) (weights : Fin m → ℝ) (states : Fin m → QubitMatrix),\n      ((∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1 ∧ (∀ i, isDensity (states i))) →\n        quantumness m weights (fun i => channel (states i)) ≤ quantumness m weights states",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02d69e153353947fc8ba4291fc63dca12b011133",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the no-increase condition for every finite input ensemble. Full amplitude damping sends all states to the same pure state, so every output commutator vanishes. A singleton ensemble attains zero gain, yielding zero quantumness power.",
+      "credit": "Hongting Song and Nan Li posed the question, defined quantumness power, and supplied the amplitude damping example. For the ensemble measure, they cite earlier work by Luo, Li, and Fu.",
+      "motivation": "The paper observes that unital qubit channels cannot increase ensemble quantumness. Its first concluding question asks whether a channel can have this property while changing the identity.",
+      "statement": "Does there exist a qubit channel $\\Lambda$ with $\\Lambda(I_2)\\ne I_2$ and quantumness power $C(\\Lambda)=0$? Equivalently, does there exist such a non-unital channel with $Q(\\Lambda(\\mathcal E))\\le Q(\\mathcal E)$ for every finite input ensemble? A one-state ensemble always attains zero gain.\n\nSong and Li ask this as the first question in their concluding paragraph on further work.\n\n> Can we find any non-unital qubit channel without quantumness power?",
+      "title": "Is there a non-unital qubit channel with zero quantumness power?"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求同一个通道对每个有限输入系综都不增加量子性。完全振幅阻尼把所有态送到同一个纯态，输出态之间的交换子全部为零。单态系综取得零增量，因此量子性功率为零。",
+      "credit": "Hongting Song 和 Nan Li 提出原问，定义量子性功率，并给出振幅阻尼实例。论文采用的系综量子性度量引自 Luo、Li 和 Fu 的早期工作。",
+      "motivation": "论文指出幺单量子比特通道不会增加系综的量子性，并在结论的第一个问题中追问，改变单位矩阵的通道能否也具有这个性质。",
+      "statement": "是否存在单量子比特通道 $\\Lambda$，使 $\\Lambda(I_2)\\ne I_2$ 且量子性功率 $C(\\Lambda)=0$？等价地，是否存在这样的非幺通道，使每个有限输入系综都满足 $Q(\\Lambda(\\mathcal E))\\le Q(\\mathcal E)$？单态系综的增量恒为零。\n\n这是 Song 和 Li 在结论末段提出的第一个待研究问题。原问译文如下。\n\n> 能否找到一个没有量子性功率的非幺单量子比特通道？",
+      "title": "是否存在量子性功率为零的非幺单量子比特通道？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-014244-2881-NonunitalQubitChannelWithZeroQuantumnessPower",
+  "review_scope": {
+    "boundary_cases": "m = 0 的空和为零，无法归一化。m = 1 时权重为一且输入与输出量子性均为零。零权重可以删除。n = 0 的空矩阵扩张自动半正定。例 1 的 λ = 1 属于原文参数范围，给出非幺见证。λ = 0 给出幺通道，落在非幺条件之外。",
+    "correspondence": {
+      "conclusion": "存在这样一个通道，使全部有限输入系综的量子性增量都至多为零。任意单态系综给出恰为零的增量，从而零是最大增量。",
+      "correspondence": "Target 第 5 至 20 行给出状态空间、量度和通道条件，第 21 至 23 行在通道存在量词内量化全部有限系综。空系综由归一化等式排除，零维辅助条件平凡成立。对反厄米交换子平方取迹得到实数，因此 Target 的实部运算保留原量度。",
+      "definitions": "第 2 节第 2 页式（1）使用加权交换子平方迹的负和定义系综量子性。第 3 节第 3 页给出复线性完全正保迹通道、保留权重的输出系综和在所有输入系综上取最大增量的 C。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+      "hypotheses": "见证是从二阶复矩阵到二阶复矩阵的同一个复线性通道，满足任意有限辅助维数的完全正性、对整个矩阵代数保迹，并把单位矩阵映到不同矩阵。对给定通道，任意有限非空系综的权重非负且和为一，态为迹一的半正定矩阵。",
+      "reviewer": "site-review-Xvsp5xAA_mnM54Dp4wXAzOW_Cxjml_3GrfISOH1-dAM",
+      "scope": "审查修订 1 的第 5 节问题（1）及其在任意有限系综上的形式化。两态数值计算、只对初始可交换系综优化的 C′、去量子性功率 D 与 D′、第 5 节问题（2）及随时间演化的条件各有各的范围。第 3 节例 1 的全阻尼端点给出见证，逐系综结论由 Kraus 公式直接推导。https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=4 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+      "source_statement": "Hongting Song 和 Nan Li 在 Entropy 24(8) 第 1146 号文章的第 5 节第 10 页结论末段第一个编号问题中问 “Can we find any non-unital qubit channel without quantumness power?” 期刊版发表于 2022 年 8 月 18 日。https://doi.org/10.3390/e24081146 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10"
+    },
+    "dependencies": "Target 导入 Mathlib，使用有限指标矩阵、复线性映射、正半定性和实数有限和。数学见证使用 Kraus 扩张、迹的循环性、PSD 对合同变换及有限和的封闭性，以及反厄米交换子的 Hilbert–Schmidt 范数恒等式。",
+    "domains": "输入输出均为 M₂(ℂ)。辅助维数和系综大小无上界。通道取复线性映射，态可纯可混，权重和量子性在实数上解释。",
+    "nonvacuity": "取 P = diag(1,0) 和 Λ(X) = tr(X)P。这个通道完全正、保迹且 Λ(I₂) = 2P ≠ I₂，有效输入包括权重为一的单态系综及任意非空有限混态系综。权重各半的 P 与 |+⟩⟨+| 系综的输入量子性为 1/4，输出量子性为零。",
+    "preparer": "site-publication-02d69e153353947fc8ba4291fc63dca12b011133",
+    "reviewer": "site-review-Xvsp5xAA_mnM54Dp4wXAzOW_Cxjml_3GrfISOH1-dAM",
+    "source_sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505",
+    "target_digest": "4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongting Song",
+      "Nan Li"
+    ],
+    "locator": "Section 5, page 10, first numbered question in the final paragraph of the conclusion.",
+    "path": "README.md",
+    "prior_credit": "Song and Li posed the question in their conclusion. They defined quantumness power as the maximum increase in ensemble quantumness and gave the Kraus operators for amplitude damping in Example 1.",
+    "revision": "02d69e153353947fc8ba4291fc63dca12b011133",
+    "sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505"
+  },
+  "source_digest": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505",
+  "sources": {
+    "README.md": {
+      "sha256": "b95e7ea4348e417cbbcb177004c8e6cd56ddbbac1156db32a964201c14adc505"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder in\ndef wishpool_target_prop : Prop :=\n  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let isDensity := fun (X : QubitMatrix) =>\n    Matrix.PosSemidef X ∧ Matrix.trace X = 1\n  let quantumness := fun (m : ℕ) (weights : Fin m → ℝ) (states : Fin m → QubitMatrix) =>\n    -(∑ i : Fin m, ∑ j : Fin m,\n      (weights i * weights j) *\n        (Matrix.trace ((states i * states j - states j * states i) ^ 2)).re)\n  let completelyPositive := fun (channel : QubitMatrix →ₗ[ℂ] QubitMatrix) =>\n    ∀ (n : ℕ) (X : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ), X.PosSemidef →\n      Matrix.PosSemidef (fun i j : Fin 2 × Fin n =>\n        ∑ a : Fin 2, ∑ b : Fin 2,\n          channel (Matrix.single a b (1 : ℂ)) i.1 j.1 * X (a, i.2) (b, j.2))\n  ∃ channel : QubitMatrix →ₗ[ℂ] QubitMatrix,\n    completelyPositive channel ∧\n    (∀ X : QubitMatrix, Matrix.trace (channel X) = Matrix.trace X) ∧\n    channel (1 : QubitMatrix) ≠ 1 ∧\n    ∀ (m : ℕ) (weights : Fin m → ℝ) (states : Fin m → QubitMatrix),\n      ((∀ i, 0 ≤ weights i) ∧ (∑ i, weights i) = 1 ∧ (∀ i, isDensity (states i))) →\n        quantumness m weights (fun i => channel (states i)) ≤ quantumness m weights states\n",
+    "state": "preparing",
+    "target_digest": "4bb961024b0ad1467fb2271bd6407ae83fe6c10505dc23043292fb8e51795fd8"
+  },
+  "target_id": "proposition"
+}
